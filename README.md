@@ -1,50 +1,104 @@
-𝐅𝐨𝐜𝐮𝐬 𝐊𝐞𝐲 - 𝐒𝐭𝐚𝐲 𝐅𝐨𝐜𝐮𝐬𝐞𝐝
+# Focus Key – Stay Focused
 
-A mobile application designed to help users stay focused by managing app access and focus sessions across iOS and Android.
+**A Flutter focus app with iOS FamilyControls/ManagedSettings app shielding, NFC unlocking, and Firebase — live on the App Store.**
 
-𝗢𝘃𝗲𝗿𝘃𝗶𝗲𝘄
+<p>
+  <a href="https://apps.apple.com/app/focus-key-stay-focused/id6775448452">
+    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="40" />
+  </a>
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" />
+  <img src="https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=ios&logoColor=white" alt="iOS" />
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
+</p>
 
-Focus Key combines Flutter-based mobile development with native platform integrations to support focus management features and device-level functionality.
+## Overview
 
-𝗦𝗰𝗿𝗲𝗲𝗻𝘀𝗵𝗼𝘁𝘀
+Focus Key helps users stay focused by managing app access and focus sessions across iOS and Android. It combines Flutter-based mobile development with deep native platform integrations — Apple's Screen Time frameworks on iOS and NFC-based unlocking on real hardware — to deliver device-level focus enforcement that pure Dart apps cannot.
+
+## Screenshots
 
 <p align="center">
   <img src="focuskey-appstore-01.jpg" width="19%" alt="Focus Key screenshot 1" />
   <img src="focuskey-appstore-02.jpg" width="19%" alt="Focus Key screenshot 2" />
   <img src="focuskey-appstore-03.jpg" width="19%" alt="Focus Key screenshot 3" />
   <img src="focuskey-appstore-04.jpg" width="19%" alt="Focus Key screenshot 4" />
+  <img src="focuskey-appstore-05.png" width="19%" alt="Focus Key screenshot 5" />
 </p>
 
-𝗞𝗲𝘆 𝗙𝗲𝗮𝘁𝘂𝗿𝗲𝘀
+## Key Features
 
-- App restriction and focus session workflows
-- NFC-based unlocking functionality
-- iOS Screen Time integration using FamilyControls and ManagedSettings
-- Push notifications
-- Cross-platform development with Flutter
+- **App restriction & focus sessions** — block distracting apps during scheduled or manual focus sessions
+- **iOS Screen Time integration** — FamilyControls authorization, ManagedSettings shields, and DeviceActivity monitoring, implemented with native Swift app extensions (`DeviceActivityMonitorExtension`, `ShieldConfigurationExtension`, `ShieldActionExtension`)
+- **NFC-based unlocking** — tap a physical NFC tag/key to end or unlock a session, adding real-world friction to breaking focus
+- **Push notifications** — Firebase Cloud Messaging with local notification scheduling and timezone support
+- **Installed-apps awareness** — device-level app detection to power restriction flows
+- **Cross-platform** — one Flutter codebase for iOS and Android, with platform-specific behavior where the OS requires it
 
-𝗧𝗲𝗰𝗵 𝗦𝘁𝗮𝗰𝗸
+## Tech Stack
 
-- **Framework:** Flutter
-- **Language:** Dart
-- **Platform Integration:** Native iOS and Android
-- **iOS APIs:** FamilyControls, ManagedSettings
-- **Backend Services:** Firebase
-- **Device Interaction:** NFC
+| Area | Technology |
+| :--- | :--- |
+| Framework | Flutter (Dart) |
+| State management & DI | GetX, GetStorage |
+| Networking | Dio |
+| Backend services | Firebase Core, Firebase Cloud Messaging |
+| Native iOS | FamilyControls, ManagedSettings, DeviceActivity, Swift app extensions |
+| Device interaction | NFC (`nfc_manager`), installed-apps detection, device info |
+| Notifications | `flutter_local_notifications`, timezone-aware scheduling |
+| UI | Responsive layouts (ScreenUtil), SVG assets, Google Fonts |
 
-𝗣𝗹𝗮𝘁𝗳𝗼𝗿𝗺 𝗦𝘂𝗽𝗽𝗼𝗿𝘁
+## Project Structure
 
-- iOS
-- Android
+```
+lib/
+  core/        Shared infrastructure, constants, and utilities
+  features/    Feature modules (focus sessions, restrictions, settings, …)
+  routes/      App routing (GetX route table)
+  firebase_options.dart
+ios/
+  AppLockManager.swift               FamilyControls authorization & shield control
+  AppPickerView.swift                Native app-selection UI bridge
+  DeviceActivityMonitorExtension/    Screen Time schedule monitoring
+  ShieldConfigurationExtension/      Custom shield UI
+  ShieldActionExtension/             Shield button actions
+```
 
-Some features depend on platform-specific APIs, operating system permissions, and device capabilities.
+## Getting Started
 
-𝗔𝗽𝗽 𝗦𝘁𝗼𝗿𝗲
+### Prerequisites
 
-View Focus Key on the App Store- https://apps.apple.com/app/focus-key-stay-focused/id6775448452
+- Flutter SDK (stable channel) and Dart
+- Xcode (for iOS) / Android Studio (for Android)
+- A physical device for NFC and Screen Time testing (simulators cannot exercise these APIs)
+- A Firebase project configured for the app
 
-𝗗𝗲𝘃𝗲𝗹𝗼𝗽𝗲𝗿
+### Setup
 
-Developed with Flutter and native platform integrations to deliver a focused mobile experience.
+```bash
+git clone https://github.com/erfanworks/focus-key-nfc-app.git
+cd focus-key-nfc-app
+flutter pub get
+flutter run
+```
 
-GitHub Profile- https://github.com/erfanworks | Portfolio- https://shawon-flutter.vercel.app
+### Platform notes
+
+- **iOS FamilyControls** requires the Family Controls entitlement, which Apple grants per-app; the Screen Time features need a properly provisioned build on a real device.
+- **NFC** requires an NFC-capable physical device and the corresponding iOS/Android capabilities.
+- Some features depend on platform-specific APIs, OS permissions, and device capabilities, so behavior differs between iOS and Android by design.
+
+## App Store
+
+Focus Key – Stay Focused is available on the App Store:
+https://apps.apple.com/app/focus-key-stay-focused/id6775448452
+
+## License
+
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+
+## Developer
+
+Built by [Md. Erfan Hasnat](https://github.com/erfanworks) — Flutter Developer specializing in native-heavy iOS/Android apps.
+Portfolio: https://shawon-flutter.vercel.app
