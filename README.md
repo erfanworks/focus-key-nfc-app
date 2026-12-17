@@ -1,6 +1,6 @@
-# Focus Key – Stay Focused
+# Focus Key - Stay Focused
 
-**A Flutter focus app with iOS FamilyControls/ManagedSettings app shielding, NFC unlocking, and Firebase — live on the App Store and Google Play.**
+**A Flutter focus app with iOS FamilyControls and ManagedSettings app shielding, NFC unlocking, and Firebase. It's live on the App Store and Google Play.**
 
 <p>
   <a href="https://apps.apple.com/app/focus-key-stay-focused/id6775448452">
@@ -18,7 +18,7 @@
 
 ## Overview
 
-Focus Key helps users stay focused by managing app access and focus sessions across iOS and Android. It combines Flutter-based mobile development with deep native platform integrations — Apple's Screen Time frameworks on iOS and NFC-based unlocking on real hardware — to deliver device-level focus enforcement that pure Dart apps cannot.
+I built Focus Key to help people stay focused. The app blocks distracting apps during focus sessions on iOS and Android. On iOS it uses Apple's Screen Time tools. It also uses NFC tags on real phones, so ending a session takes a physical tap. You can't do that with Dart alone, so the app includes native Swift code too.
 
 ## Screenshots
 
@@ -32,19 +32,19 @@ Focus Key helps users stay focused by managing app access and focus sessions acr
 
 ## Key Features
 
-- **App restriction & focus sessions** — block distracting apps during scheduled or manual focus sessions
-- **iOS Screen Time integration** — FamilyControls authorization, ManagedSettings shields, and DeviceActivity monitoring, implemented with native Swift app extensions (`DeviceActivityMonitorExtension`, `ShieldConfigurationExtension`, `ShieldActionExtension`)
-- **NFC-based unlocking** — tap a physical NFC tag/key to end or unlock a session, adding real-world friction to breaking focus
-- **Push notifications** — Firebase Cloud Messaging with local notification scheduling and timezone support
-- **Installed-apps awareness** — device-level app detection to power restriction flows
-- **Cross-platform** — one Flutter codebase for iOS and Android, with platform-specific behavior where the OS requires it
+- **App blocking and focus sessions** - block distracting apps during scheduled or manual focus sessions
+- **iOS Screen Time integration** - FamilyControls authorization, ManagedSettings shields, and DeviceActivity monitoring, built with native Swift app extensions (`DeviceActivityMonitorExtension`, `ShieldConfigurationExtension`, `ShieldActionExtension`)
+- **NFC unlocking** - tap a physical NFC tag or key to end or unlock a session. It adds a real step before you break focus.
+- **Push notifications** - Firebase Cloud Messaging with local notification scheduling and timezone support
+- **Installed apps check** - the app can see which apps are on the device, which helps the blocking flows work
+- **Works on iOS and Android** - one Flutter codebase, with small platform differences where the OS needs them
 
 ## Tech Stack
 
 | Area | Technology |
 | :--- | :--- |
 | Framework | Flutter (Dart) |
-| State management & DI | GetX, GetStorage |
+| State management and DI | GetX, GetStorage |
 | Networking | Dio |
 | Backend services | Firebase Core, Firebase Cloud Messaging |
 | Native iOS | FamilyControls, ManagedSettings, DeviceActivity, Swift app extensions |
@@ -61,7 +61,7 @@ lib/
   routes/      App routing (GetX route table)
   firebase_options.dart
 ios/
-  AppLockManager.swift               FamilyControls authorization & shield control
+  AppLockManager.swift               FamilyControls authorization and shield control
   AppPickerView.swift                Native app-selection UI bridge
   DeviceActivityMonitorExtension/    Screen Time schedule monitoring
   ShieldConfigurationExtension/      Custom shield UI
@@ -88,22 +88,22 @@ flutter run
 
 ### Platform notes
 
-- **iOS FamilyControls** requires the Family Controls entitlement, which Apple grants per-app; the Screen Time features need a properly provisioned build on a real device.
-- **NFC** requires an NFC-capable physical device and the corresponding iOS/Android capabilities.
-- Some features depend on platform-specific APIs, OS permissions, and device capabilities, so behavior differs between iOS and Android by design.
+- **iOS FamilyControls** needs the Family Controls entitlement, which Apple grants per app. The Screen Time features need a properly provisioned build on a real device.
+- **NFC** needs an NFC-capable physical device and the matching iOS/Android capabilities.
+- Some features depend on platform APIs, OS permissions, and device hardware, so iOS and Android behave a bit differently by design.
 
-## Download
+## App Store
 
-Focus Key – Stay Focused is available on the App Store and Google Play:
+Focus Key - Stay Focused is on the App Store and Google Play:
 
 - App Store: https://apps.apple.com/app/focus-key-stay-focused/id6775448452
 - Google Play: https://play.google.com/store/apps/details?id=com.focuskey.myapp
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License - see [LICENSE](LICENSE) for details.
 
 ## Developer
 
-Built by [Md. Erfan Hasnat](https://github.com/erfanworks) — Flutter Developer specializing in native-heavy iOS/Android apps.
+I built this app. I'm [Md. Erfan Hasnat](https://github.com/erfanworks), a Flutter developer. I focus on apps that need native iOS and Android work.
 Portfolio: https://shawon-flutter.vercel.app
