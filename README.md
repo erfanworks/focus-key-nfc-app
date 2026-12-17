@@ -1,10 +1,13 @@
 # Focus Key – Stay Focused
 
-**A Flutter focus app with iOS FamilyControls/ManagedSettings app shielding, NFC unlocking, and Firebase — live on the App Store.**
+**A Flutter focus app with iOS FamilyControls/ManagedSettings app shielding, NFC unlocking, and Firebase — live on the App Store and Google Play.**
 
 <p>
   <a href="https://apps.apple.com/app/focus-key-stay-focused/id6775448452">
     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="40" />
+  </a>
+  <a href="https://play.google.com/store/apps/details?id=com.focuskey.myapp">
+    <img src="https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=googleplay&logoColor=white" alt="Get it on Google Play" height="40" />
   </a>
   <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
   <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" />
@@ -89,10 +92,12 @@ flutter run
 - **NFC** requires an NFC-capable physical device and the corresponding iOS/Android capabilities.
 - Some features depend on platform-specific APIs, OS permissions, and device capabilities, so behavior differs between iOS and Android by design.
 
-## App Store
+## Download
 
-Focus Key – Stay Focused is available on the App Store:
-https://apps.apple.com/app/focus-key-stay-focused/id6775448452
+Focus Key – Stay Focused is available on the App Store and Google Play:
+
+- App Store: https://apps.apple.com/app/focus-key-stay-focused/id6775448452
+- Google Play: https://play.google.com/store/apps/details?id=com.focuskey.myapp
 
 ## License
 
